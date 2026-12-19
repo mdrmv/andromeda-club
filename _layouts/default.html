@@ -1,0 +1,124 @@
+{%- assign t = site.data[page.lang] -%}
+{%- assign c = site.data.club -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.meta_title }}</title>
+  <meta name="description" content="{{ t.meta_description }}">
+  <link rel="alternate" hreflang="ru" href="{{ '/' | relative_url }}">
+  <link rel="alternate" hreflang="kk" href="{{ '/kk/' | relative_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/en/' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="logo" href="{{ page.home | relative_url }}">ANDROMEDA</a>
+    <nav class="nav">
+      <a href="#features">{{ t.nav.features }}</a>
+      <a href="#prices">{{ t.nav.prices }}</a>
+      <a href="#specs">{{ t.nav.specs }}</a>
+      <a href="#games">{{ t.nav.games }}</a>
+      <a href="#contacts">{{ t.nav.contacts }}</a>
+    </nav>
+    <div class="langs">
+      {%- for l in site.languages -%}
+        {%- if l == 'ru' -%}{%- assign href = '/' -%}{%- else -%}{%- assign href = '/' | append: l | append: '/' -%}{%- endif -%}
+        <a href="{{ href | relative_url }}" class="{% if l == page.lang %}active{% endif %}">{{ site.data[l].lang_name }}</a>
+      {%- endfor -%}
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">{{ t.hero.kicker }}</p>
+      <h1><span class="brand">ANDROMEDA</span><br>{{ t.hero.title }}</h1>
+      <p class="lead">{{ t.hero.text }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/{{ c.whatsapp }}">{{ t.hero.cta }}</a>
+        <a class="btn btn-ghost" href="#prices">{{ t.hero.cta2 }}</a>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>{{ t.features_title }}</h2>
+      <div class="grid grid-3">
+        {%- for f in t.features %}
+        <article class="card">
+          <div class="icon">{{ f.icon }}</div>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.text }}</p>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section id="prices" class="section">
+      <h2>{{ t.prices_title }}</h2>
+      <div class="grid grid-4">
+        {%- for p in t.prices %}
+        <div class="card price">
+          <div class="price-name">{{ p.name }}</div>
+          <div class="price-value">{{ p.price }}</div>
+        </div>
+        {%- endfor %}
+      </div>
+      <p class="note">{{ t.prices_note }}</p>
+    </section>
+
+    <section id="specs" class="section">
+      <h2>{{ t.specs_title }}</h2>
+      <dl class="specs card">
+        {%- for s in t.specs %}
+        <div class="spec"><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </section>
+
+    <section id="games" class="section">
+      <h2>{{ t.games_title }}</h2>
+      <ul class="games">
+        {%- for g in t.games %}
+        <li>{{ g }}</li>
+        {%- endfor %}
+      </ul>
+      <p class="note">{{ t.games_note }}</p>
+    </section>
+
+    <section id="contacts" class="section">
+      <h2>{{ t.contacts_title }}</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>{{ t.contacts.address_label }}</h3>
+          <p>{{ t.contacts.address }}</p>
+          <a class="link" href="{{ c.map_url }}">{{ t.contacts.map_label }} →</a>
+        </div>
+        <div class="card">
+          <h3>{{ t.contacts.hours_label }}</h3>
+          <p>{{ t.contacts.hours }}</p>
+        </div>
+        <div class="card">
+          <h3>{{ t.contacts.phone_label }}</h3>
+          <p><a class="link" href="tel:{{ c.phone | remove: ' ' }}">{{ c.phone }}</a></p>
+          <p class="socials">
+            <a href="https://wa.me/{{ c.whatsapp }}">WhatsApp</a>
+            <a href="{{ c.instagram }}">Instagram</a>
+            <a href="{{ c.telegram }}">Telegram</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© {{ site.time | date: '%Y' }} {{ t.footer }}</p>
+  </footer>
+</body>
+</html>

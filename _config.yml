@@ -1,0 +1,17 @@
+title: Andromeda
+description: Компьютерный клуб Andromeda
+# Адрес проекта на GitHub Pages: https://<логин>.github.io/<репозиторий>/
+# baseurl = "/" + имя репозитория. Если репозиторий называется иначе — поменяй.
+# Когда подключишь свой домен (andromeda-club.site), поставь baseurl: ""
+baseurl: "/andromeda-club"
+url: ""
+
+lang: ru
+languages: [ru, kk, en]
+
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

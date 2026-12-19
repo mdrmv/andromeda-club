@@ -1,5 +1,7 @@
 {%- assign t = site.data[page.lang] -%}
 {%- assign c = site.data.club -%}
+{%- assign feed = site.static_files | where_exp: "f", "f.path contains '/assets/img/feed/'" | sort: "path" | reverse -%}
+{%- assign gallery = site.static_files | where_exp: "f", "f.path contains '/assets/img/gallery/'" | sort: "path" -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang }}">
 <head>
@@ -13,19 +15,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/andromeda.css' | relative_url }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="logo" href="{{ page.home | relative_url }}">ANDROMEDA</a>
+    <a class="logo" href="{{ page.home | relative_url }}" aria-label="Andromeda Cyber Club"><span class="neon-andro">ANDRO</span><span class="neon-meda">MEDA</span></a>
     <nav class="nav">
       <a href="#features">{{ t.nav.features }}</a>
+      <a href="#feed">{{ t.nav.feed }}</a>
       <a href="#prices">{{ t.nav.prices }}</a>
       <a href="#specs">{{ t.nav.specs }}</a>
       <a href="#games">{{ t.nav.games }}</a>
+      <a href="#gallery">{{ t.nav.gallery }}</a>
       <a href="#contacts">{{ t.nav.contacts }}</a>
     </nav>
     <div class="langs">
@@ -38,8 +42,11 @@
 
   <main>
     <section class="hero">
-      <p class="kicker">{{ t.hero.kicker }}</p>
-      <h1><span class="brand">ANDROMEDA</span><br>{{ t.hero.title }}</h1>
+      <h1 class="sign" aria-label="Andromeda Cyber Club">
+        <span class="sign-name"><span class="neon-andro">ANDRO</span><span class="neon-meda">MEDA</span></span>
+        <span class="sign-sub">CYBER CLUB</span>
+      </h1>
+      <p class="hero-title">{{ t.hero.title }}</p>
       <p class="lead">{{ t.hero.text }}</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/{{ c.whatsapp }}">{{ t.hero.cta }}</a>
@@ -58,6 +65,26 @@
         </article>
         {%- endfor %}
       </div>
+    </section>
+
+    <section id="feed" class="section">
+      <div class="section-head">
+        <h2>{{ t.feed_title }}</h2>
+        <a class="link" href="{{ c.telegram }}">{{ t.feed_more }} →</a>
+      </div>
+      {%- if feed.size > 0 %}
+      <div class="feed">
+        <div class="feed-track">
+          {%- for f in feed %}
+          <a class="feed-item" href="{{ f.path | relative_url }}" data-lightbox>
+            <img src="{{ f.path | relative_url }}" alt="{{ t.feed_title }}" loading="lazy">
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- else %}
+      <p class="note">{{ t.feed_empty }}</p>
+      {%- endif %}
     </section>
 
     <section id="prices" class="section">
@@ -92,6 +119,26 @@
       <p class="note">{{ t.games_note }}</p>
     </section>
 
+    <section id="gallery" class="section">
+      <h2>{{ t.gallery_title }}</h2>
+      {%- if gallery.size > 0 %}
+      <div class="gallery">
+        {%- for g in gallery %}
+        <a class="gallery-item" href="{{ g.path | relative_url }}" data-lightbox>
+          <img src="{{ g.path | relative_url }}" alt="{{ t.gallery_title }}" loading="lazy">
+        </a>
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <div class="gallery gallery-empty">
+        <div class="gallery-item placeholder"></div>
+        <div class="gallery-item placeholder"></div>
+        <div class="gallery-item placeholder"></div>
+      </div>
+      <p class="note">{{ t.gallery_empty }}</p>
+      {%- endif %}
+    </section>
+
     <section id="contacts" class="section">
       <h2>{{ t.contacts_title }}</h2>
       <div class="grid grid-3">
@@ -110,15 +157,35 @@
           <p class="socials">
             <a href="https://wa.me/{{ c.whatsapp }}">WhatsApp</a>
             <a href="{{ c.instagram }}">Instagram</a>
-            <a href="{{ c.telegram }}">Telegram</a>
+            <a href="{{ c.telegram }}">Telegram {{ c.telegram_name }}</a>
           </p>
         </div>
       </div>
     </section>
   </main>
 
+  <dialog class="lightbox" id="lightbox">
+    <img src="" alt="">
+    <button type="button" class="lightbox-close" aria-label="Close">×</button>
+  </dialog>
+
   <footer class="footer">
     <p>© {{ site.time | date: '%Y' }} {{ t.footer }}</p>
   </footer>
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      if (!box || !box.showModal) return;
+      var img = box.querySelector('img');
+      document.querySelectorAll('[data-lightbox]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          img.src = a.getAttribute('href');
+          box.showModal();
+        });
+      });
+      box.addEventListener('click', function () { box.close(); });
+    })();
+  </script>
 </body>
 </html>

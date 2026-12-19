@@ -6,8 +6,10 @@
   --text: #e8e6ff;
   --muted: #a7a3d4;
   --violet: #8b5cf6;
-  --cyan: #22d3ee;
-  --pink: #f472b6;
+  --cyan: #2ee8cf;
+  --pink: #e04cf0;
+  --magenta: #e04cf0;
+  --teal: #2ee8cf;
   --radius: 16px;
 }
 
@@ -68,13 +70,12 @@ a { color: inherit; }
 .logo {
   font-family: "Orbitron", sans-serif;
   font-weight: 900;
-  letter-spacing: 0.18em;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
   text-decoration: none;
-  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
+.logo .neon-andro { color: var(--magenta); text-shadow: 0 0 6px rgba(224, 76, 240, 0.7); }
+.logo .neon-meda { color: var(--teal); text-shadow: 0 0 6px rgba(46, 232, 207, 0.7); }
 .nav { display: flex; gap: 20px; margin-left: auto; }
 .nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
 .nav a:hover { color: var(--text); }
@@ -97,30 +98,47 @@ a { color: inherit; }
   padding: 14vh 5vw 12vh;
   text-align: center;
 }
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: var(--cyan);
-  font-weight: 600;
-  font-size: 0.85rem;
-  margin: 0 0 16px;
-}
-.hero h1 {
+/* Вывеска: ANDRO розовым неоном, MEDA бирюзовым, под ней CYBER CLUB */
+.sign {
+  display: inline-flex;
+  flex-direction: column;
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.15;
+  line-height: 1;
 }
-.brand {
+.sign-name {
   font-family: "Orbitron", sans-serif;
   font-weight: 900;
-  font-size: clamp(2.6rem, 8vw, 5.5rem);
-  letter-spacing: 0.12em;
-  background: linear-gradient(90deg, var(--cyan), var(--violet) 50%, var(--pink));
-  -webkit-background-clip: text;
-  background-clip: text;
+  font-size: clamp(2.6rem, 10vw, 6.5rem);
+  letter-spacing: 0.04em;
+}
+.sign-name .neon-andro,
+.sign-name .neon-meda {
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.45));
+  -webkit-text-stroke: 2.5px currentColor;
+}
+.sign-name .neon-andro {
+  -webkit-text-stroke-color: var(--magenta);
+  filter: drop-shadow(0 0 3px rgba(224, 76, 240, 0.95)) drop-shadow(0 0 12px rgba(224, 76, 240, 0.7)) drop-shadow(0 0 28px rgba(224, 76, 240, 0.45));
+}
+.sign-name .neon-meda {
+  -webkit-text-stroke-color: var(--teal);
+  filter: drop-shadow(0 0 3px rgba(46, 232, 207, 0.95)) drop-shadow(0 0 12px rgba(46, 232, 207, 0.7)) drop-shadow(0 0 28px rgba(46, 232, 207, 0.45));
+}
+.sign-sub {
+  align-self: flex-end;
+  margin: 0.25em 4% 0 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 3.4vw, 2.3rem);
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.85), 0 0 20px rgba(200, 225, 255, 0.55);
+}
+.hero-title {
+  margin: 36px 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
 }
 .lead { color: var(--muted); font-size: 1.2rem; margin: 20px auto 36px; max-width: 640px; }
 .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -220,4 +238,79 @@ a { color: inherit; }
   .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; gap: 16px; padding-bottom: 4px; }
   .langs { margin-left: auto; }
   .hero { padding: 10vh 5vw 8vh; }
+}
+
+/* Заголовок раздела со ссылкой справа */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.section-head h2 { margin-bottom: 28px; }
+
+/* Лента: постеры любого размера одной высоты, по центру; если не помещаются, прокрутка */
+.feed {
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) transparent;
+}
+.feed-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  margin: 0 auto;
+}
+.feed-item {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+  display: block;
+  height: clamp(220px, 34vw, 380px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feed-item:hover { border-color: rgba(139, 92, 246, 0.5); transform: translateY(-2px); }
+.feed-item img { display: block; height: 100%; width: auto; max-width: 86vw; object-fit: contain; }
+
+/* Галерея: сетка квадратных превью */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.gallery-item {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item.placeholder {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(34, 211, 238, 0.12), transparent 60%),
+    var(--card);
+}
+
+/* Просмотр фото на весь экран */
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 94vw;
+  max-height: 92vh;
+}
+.lightbox::backdrop { background: rgba(4, 3, 16, 0.88); backdrop-filter: blur(4px); }
+.lightbox img { display: block; max-width: 94vw; max-height: 92vh; border-radius: 12px; }
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(15, 12, 46, 0.8);
+  color: var(--text);
+  font-size: 1.6rem;
+  cursor: pointer;
 }

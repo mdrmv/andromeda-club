@@ -1,5 +1,5 @@
 # English. Everything in [square brackets] is a placeholder.
-meta_title: "Andromeda — computer club"
+meta_title: "Andromeda – computer club"
 meta_description: "Andromeda computer club: 20 gaming stations, fibre internet."
 lang_name: "Eng"
 
@@ -8,6 +8,8 @@ nav:
   prices: "Prices"
   specs: "Hardware"
   games: "Games"
+  feed: "News"
+  gallery: "Gallery"
   contacts: "Contacts"
 
 hero:
@@ -27,7 +29,7 @@ features:
     text: "A stable connection for online games."
   - icon: "🎮"
     title: "Games pre-installed"
-    text: "Sit down and play — updates are installed on the club server."
+    text: "Sit down and play – updates are installed on the club server."
 
 prices_title: "Prices"
 prices_note: "[Check prices with the administrator]"
@@ -62,10 +64,17 @@ games:
   - "[game 3]"
   - "[game 4]"
 
+feed_title: "News & offers"
+feed_empty: "Club news will appear here soon."
+feed_more: "All news on Telegram"
+
+gallery_title: "Club photos"
+gallery_empty: "Photos coming soon."
+
 contacts_title: "Contacts"
 contacts:
   address_label: "Address"
-  address: "[city, street, building]"
+  address: "21/1 Yestemesov St, Almaty"
   hours_label: "Opening hours"
   hours: "[e.g. 24/7]"
   phone_label: "Phone / WhatsApp"

@@ -1,8 +1,9 @@
-# Общие данные клуба (одинаковые для всех языков). Заглушки — заменить.
-phone: "[+7 7XX XXX XX XX]"
-# Номер для WhatsApp только цифрами, без +, пробелов и скобок, например 77011234567
-whatsapp: "[7XXXXXXXXXX]"
+# Общие данные клуба (одинаковые для всех языков).
+phone: "+7 706 701 7909"
+# Номер для WhatsApp только цифрами, без +, пробелов и скобок
+whatsapp: "77067017909"
+telegram: "https://t.me/AndroMeda_cuber"
+telegram_name: "@AndroMeda_cuber"
 instagram: "[ссылка на Instagram]"
-telegram: "[ссылка на Telegram]"
 # Ссылка на клуб в 2ГИС или Google Maps
-map_url: "[ссылка на карту]"
+map_url: "https://2giskz.app/almaty/geo/70030077122823240/76.795466,43.250534"

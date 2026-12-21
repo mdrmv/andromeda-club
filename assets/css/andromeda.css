@@ -314,3 +314,12 @@ a { color: inherit; }
   font-size: 1.6rem;
   cursor: pointer;
 }
+
+/* Иконки перед ссылками в контактах */
+.ico { width: 1.1em; height: 1.1em; vertical-align: -0.18em; margin-right: 0.5em; fill: currentColor; flex: 0 0 auto; }
+.socials a, .card .link { display: inline-flex; align-items: center; }
+.hours-24 { font-weight: 800; font-size: 1.4rem; color: var(--cyan); letter-spacing: 0.06em; }
+
+/* Линейные иконки преимуществ */
+.feat-ico { width: 48px; height: 48px; color: var(--cyan); margin-bottom: 6px; filter: drop-shadow(0 0 7px rgba(46, 232, 207, 0.45)); }
+.feat-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

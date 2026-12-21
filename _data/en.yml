@@ -1,6 +1,6 @@
 # English. Club data — _data/club.yml.
 meta_title: "Andromeda – computer club in Almaty"
-meta_description: "Andromeda – computer club in Almaty. Powerful gaming PCs, PlayStation, a cozy lounge and a mini-bar. Open 24/7."
+meta_description: "Andromeda – computer club in Almaty. Gaming PCs, a VIP room, PlayStation, a cozy lounge and a mini-bar. Open 24/7."
 lang_name: "Eng"
 
 nav:
@@ -9,26 +9,29 @@ nav:
   contacts: "Contacts"
 
 hero:
-  kicker: "Computer club"
-  title: "Game for the fun of it"
-  text: "Powerful PCs, a great headset and a comfy lounge. We've taken care of everything, just come and play."
+  kicker: "Computer club · Almaty"
+  title: "Your place to play"
+  text: "Gaming PCs that run today's popular titles smoothly, comfortable gear and a relaxed atmosphere. Come on your own or with friends, we're open around the clock."
   cta: "Contact the operator"
   cta2: "Prices on Telegram"
 
 features_title: "Why Andromeda"
 features:
   - icon: "pc"
-    title: "Powerful PCs"
-    text: "Gaming rigs with a proper setup: keyboard, mouse, headset."
+    title: "Gaming PCs"
+    text: "Modern hardware that runs popular games smoothly. Comfortable keyboard, mouse and headset."
+  - icon: "vip"
+    title: "VIP room"
+    text: "A separate area for a group or a special occasion: more powerful PCs, comfier peripherals, more personal space."
   - icon: "lounge"
     title: "Cozy lounge"
-    text: "Comfortable spots where it's nice to stay a while."
+    text: "Comfortable spots to spend time on your own or with friends."
   - icon: "bar"
     title: "Mini-bar"
-    text: "Drinks and snacks without leaving your seat."
+    text: "Drinks and snacks without leaving your game."
   - icon: "pad"
     title: "PlayStation on the couch"
-    text: "Play console games in a relaxed lounge area."
+    text: "Here with friends? Play console games in a relaxed lounge area."
 
 gallery_title: "Gallery"
 

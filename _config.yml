@@ -4,7 +4,7 @@ description: Компьютерный клуб Andromeda
 # baseurl = "/" + имя репозитория. Если репозиторий называется иначе – поменяй.
 # Когда подключишь свой домен (andromeda-club.site), поставь baseurl: ""
 baseurl: ""
-url: ""
+url: "https://andromeda-club.site"
 
 lang: ru
 languages: [ru, kk, en]
@@ -15,3 +15,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+plugins:
+  - jekyll-sitemap

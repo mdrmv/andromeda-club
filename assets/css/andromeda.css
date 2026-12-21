@@ -323,3 +323,13 @@ a { color: inherit; }
 /* Линейные иконки преимуществ */
 .feat-ico { width: 48px; height: 48px; color: var(--cyan); margin-bottom: 6px; filter: drop-shadow(0 0 7px rgba(46, 232, 207, 0.45)); }
 .feat-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero-kicker{
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--cyan);
+  opacity:.9;
+  margin:0 0 .6rem;
+}

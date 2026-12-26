@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/andromeda.css' | relative_url }}?v=2">
+  <link rel="stylesheet" href="{{ '/assets/css/andromeda.css' | relative_url }}?v=3">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
@@ -82,7 +82,6 @@
 
   <header class="topbar">
     <a class="logo" href="{{ page.home | relative_url }}" aria-label="Andromeda Cyber Club"><span class="neon-andro">ANDRO</span><span class="neon-meda">MEDA</span></a>
-    <span class="topbar-kicker" aria-hidden="true">{{ t.hero.kicker }}</span>
     <nav class="nav">
       <a href="#features">{{ t.nav.features }}</a>
       {%- if gallery.size > 0 %}<a href="#gallery">{{ t.nav.gallery }}</a>{% endif %}
@@ -101,8 +100,8 @@
       <h1 class="sign" aria-label="Andromeda Cyber Club">
         <img class="sign-img" src="{{ '/assets/andromeda.png' | relative_url }}" alt="Andromeda Cyber Club">
       </h1>
-      <p class="hero-title">{{ t.hero.title }}</p>
-      <p class="lead">{{ t.hero.text }}</p>
+      <p class="hero-title">{{ t.hero.kicker }}</p>
+      <p class="lead">{{ t.hero.title }}. {{ t.hero.text }}</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/{{ c.whatsapp }}">{{ t.hero.cta }}</a>
         <a class="btn btn-ghost" href="{{ c.telegram }}">{{ t.hero.cta2 }}</a>
@@ -197,26 +196,5 @@
     })();
   </script>
   {%- endif %}
-  <script>
-  (function(){
-    function fitKicker(){
-      var bar=document.querySelector('.topbar'); if(!bar) return;
-      var k=bar.querySelector('.topbar-kicker'); if(!k) return;
-      var logo=bar.querySelector('.logo'), nav=bar.querySelector('.nav');
-      if(!logo||!nav) return;
-      k.style.display=''; k.style.visibility='hidden';
-      var kr=k.getBoundingClientRect();
-      var lr=logo.getBoundingClientRect();
-      var nr=nav.getBoundingClientRect();
-      var m=16;
-      if(kr.left >= lr.right + m && kr.right <= nr.left - m){ k.style.visibility='visible'; }
-      else { k.style.display='none'; }
-    }
-    window.addEventListener('resize',fitKicker);
-    window.addEventListener('load',fitKicker);
-    if(document.readyState!=='loading') fitKicker();
-    else document.addEventListener('DOMContentLoaded',fitKicker);
-  })();
-  </script>
 </body>
 </html>

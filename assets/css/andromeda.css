@@ -323,18 +323,3 @@ a { color: inherit; }
 .feat-ico { width: 48px; height: 48px; color: var(--cyan); margin-bottom: 6px; filter: drop-shadow(0 0 7px rgba(46, 232, 207, 0.45)); }
 .feat-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.topbar-kicker{
-  position:absolute;
-  left:50%; top:50%;
-  transform:translate(-50%,-50%);
-  text-transform:uppercase;
-  letter-spacing:.3em;
-  font-size:.72rem;
-  font-weight:700;
-  white-space:nowrap;
-  color:var(--cyan);
-  opacity:.2;                 /* еле видно */
-  pointer-events:none;
-  user-select:none;
-}
-@media (max-width: 768px){ .topbar-kicker{ display:none; } }

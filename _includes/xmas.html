@@ -1,0 +1,47 @@
+{%- comment -%}
+  Новогоднее оформление: снегопад + шапка Санты на пике «M».
+  Оригинальная вывеска не меняется. Выключить: xmas: false в _config.yml.
+{%- endcomment -%}
+<style>
+  .sign { position: relative; }
+  .xmas-hat {
+    position: absolute;
+    left: 54.9%;            /* левый пик буквы M (x=988 из 1800) */
+    top: 7.3%;              /* y=29 из 396 */
+    width: 9%;
+    transform: translate(-44%, -70%) rotate(-14deg);
+    transform-origin: 50% 90%;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px rgba(255, 60, 80, .55));
+  }
+  .xmas-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+</style>
+<svg class="xmas-hat" viewBox="0 0 120 110" aria-hidden="true">
+  <path d="M18 86 C30 50 52 18 82 10 C96 7 108 14 112 30 C104 24 96 24 90 30 C84 46 92 66 98 86 Z" fill="#e3263b"/>
+  <path d="M82 10 C96 7 108 14 112 30 C104 24 96 24 90 30 C88 22 86 16 82 10 Z" fill="#b5172a"/>
+  <rect x="8" y="80" width="100" height="22" rx="11" fill="#f5f7ff"/>
+  <circle cx="111" cy="33" r="9" fill="#f5f7ff"/>
+</svg>
+<canvas class="xmas-snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  var hat = document.querySelector('.xmas-hat'), sign = document.querySelector('.sign');
+  if (hat && sign) sign.appendChild(hat);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.querySelector('.xmas-snow'), x = c.getContext('2d'), W, H, f = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function size(){ W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; }
+  size(); addEventListener('resize', size);
+  var n = Math.round(Math.min(140, innerWidth / 9));
+  for (var i = 0; i < n; i++) f.push({ x: Math.random()*W, y: Math.random()*H, r: (Math.random()*2.2+0.8)*dpr, s: (Math.random()*0.6+0.35)*dpr, d: Math.random()*6.28 });
+  function tick(){
+    x.clearRect(0,0,W,H); x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath();
+    for (var i = 0; i < f.length; i++){ var p = f[i];
+      p.y += p.s; p.d += 0.01; p.x += Math.sin(p.d) * 0.4 * dpr;
+      if (p.y > H + 5) { p.y = -5; p.x = Math.random()*W; }
+      x.moveTo(p.x, p.y); x.arc(p.x, p.y, p.r, 0, 6.283);
+    }
+    x.fill(); requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
